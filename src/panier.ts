@@ -30,3 +30,21 @@ export function quantiteDans(panier: LignePanier[], idProduit: number): number {
   const ligne = panier.find((item) => item.produit.id === idProduit);
   return ligne ? ligne.quantite : 0;
 }
+export function changerQuantite(
+  panier: LignePanier[],
+  idProduit: number,
+  delta: number
+): LignePanier[] {
+  return panier
+    .map((ligne) => {
+      if (ligne.produit.id !== idProduit) {
+        return ligne;
+      }
+      const nouvelleQuantite = Math.min(
+        ligne.produit.stock,
+        ligne.quantite + delta
+      );
+      return { ...ligne, quantite: nouvelleQuantite };
+    })
+    .filter((ligne) => ligne.quantite > 0);
+}
